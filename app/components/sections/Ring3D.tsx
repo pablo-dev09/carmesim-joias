@@ -3,9 +3,9 @@
 import { Suspense, useRef, useState, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
-  Environment,
   ContactShadows,
   Float,
+  Lightformer,
   OrbitControls,
 } from "@react-three/drei";
 import * as THREE from "three";
@@ -51,8 +51,7 @@ function GoldRing({ drag }: { drag: boolean }) {
         <meshStandardMaterial
           color="#d4a72c"
           metalness={1}
-          roughness={0.18}
-          envMapIntensity={1.6}
+          roughness={0.22}
         />
       </mesh>
 
@@ -63,25 +62,28 @@ function GoldRing({ drag }: { drag: boolean }) {
           <meshStandardMaterial
             color="#f0c651"
             metalness={1}
-            roughness={0.12}
-            envMapIntensity={2}
+            roughness={0.15}
           />
         </mesh>
 
         {/* pedras cravejadas ao redor */}
         {stones.map((s, i) => (
-          <mesh key={i} position={s.pos} rotation={s.rot as [number, number, number]} castShadow>
+          <mesh
+            key={i}
+            position={s.pos}
+            rotation={s.rot as [number, number, number]}
+            castShadow
+          >
             <cylinderGeometry args={[0.07, 0.085, 0.18, 8]} />
             <meshPhysicalMaterial
               color="#ffffff"
               metalness={0.1}
               roughness={0.05}
-              transmission={0.95}
+              transmission={0.92}
               ior={2.4}
               thickness={0.5}
               clearcoat={1}
               clearcoatRoughness={0.05}
-              envMapIntensity={1.2}
             />
           </mesh>
         ))}
@@ -94,12 +96,11 @@ function GoldRing({ drag }: { drag: boolean }) {
           color="#ffffff"
           metalness={0.05}
           roughness={0.02}
-          transmission={0.98}
+          transmission={0.95}
           ior={2.6}
           thickness={1.2}
           clearcoat={1}
           clearcoatRoughness={0.02}
-          envMapIntensity={2.2}
           attenuationColor="#fff8e7"
           attenuationDistance={1.5}
         />
@@ -121,6 +122,81 @@ function SceneLoader() {
         </p>
       </div>
     </div>
+  );
+}
+
+/**
+ * Setup de luzes cinematográficas + Lightformers para reflexos
+ * (substitui o Environment preset que dependia de fetch externo)
+ */
+function CinematicLights() {
+  return (
+    <>
+      {/* ambiente base */}
+      <ambientLight intensity={0.45} color="#fdf3d8" />
+
+      {/* key light — luz principal quente vindo de cima */}
+      <directionalLight
+        position={[5, 6, 4]}
+        intensity={2.2}
+        color="#fff5d6"
+        castShadow
+        shadow-mapSize={[1024, 1024]}
+      />
+
+      {/* rim light — luz de contorno fria do outro lado */}
+      <directionalLight
+        position={[-4, 3, -2]}
+        intensity={1.1}
+        color="#ffd9a0"
+      />
+
+      {/* fill light — preenche sombras */}
+      <directionalLight
+        position={[0, -2, 4]}
+        intensity={0.6}
+        color="#ffe9b5"
+      />
+
+      {/* accent point lights — pontos de brilho quente */}
+      <pointLight position={[0, 0, 4]} intensity={1.6} color="#ffd97a" />
+      <pointLight position={[0, -3, 2]} intensity={0.8} color="#9a3527" />
+      <pointLight position={[3, 2, 0]} intensity={1.0} color="#ffe6a8" />
+      <pointLight position={[-3, -1, 1]} intensity={0.7} color="#d4a72c" />
+
+      {/* Lightformers — geram reflexos especulares sem precisar de HDR externo */}
+      <Lightformer
+        form="ring"
+        intensity={3.5}
+        position={[0, 3, 2]}
+        scale={[4, 4, 1]}
+        color="#fff5d6"
+      />
+      <Lightformer
+        form="rect"
+        intensity={2.0}
+        position={[3, 1, 3]}
+        rotation={[0, -Math.PI / 4, 0]}
+        scale={[2, 4, 1]}
+        color="#ffe6a8"
+      />
+      <Lightformer
+        form="rect"
+        intensity={1.5}
+        position={[-3, 1, 3]}
+        rotation={[0, Math.PI / 4, 0]}
+        scale={[2, 4, 1]}
+        color="#d4a72c"
+      />
+      <Lightformer
+        form="circle"
+        intensity={2.5}
+        position={[0, -2, 0]}
+        rotation={[Math.PI / 2, 0, 0]}
+        scale={[3, 3, 1]}
+        color="#ffb84d"
+      />
+    </>
   );
 }
 
@@ -261,31 +337,10 @@ export function Ring3D() {
                       gl={{ antialias: true, alpha: true }}
                     >
                       <Suspense fallback={null}>
-                        {/* iluminação cinematográfica */}
-                        <ambientLight intensity={0.35} />
-                        <directionalLight
-                          position={[5, 6, 4]}
-                          intensity={1.6}
-                          color="#fff5d6"
-                          castShadow
-                          shadow-mapSize={[1024, 1024]}
-                        />
-                        <directionalLight
-                          position={[-4, 3, -2]}
-                          intensity={0.8}
-                          color="#d4a72c"
-                        />
-                        <pointLight position={[0, 0, 4]} intensity={1.2} color="#ffd97a" />
-                        <pointLight
-                          position={[0, -3, 2]}
-                          intensity={0.6}
-                          color="#9a3527"
-                        />
+                        {/* iluminação cinematográfica local (sem fetch externo) */}
+                        <CinematicLights />
 
                         <Stage onDragChange={setDragging} />
-
-                        {/* environment para reflexos metálicos realistas */}
-                        <Environment preset="studio" environmentIntensity={0.7} />
 
                         {/* sombra suave de contato */}
                         <ContactShadows
