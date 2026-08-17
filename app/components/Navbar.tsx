@@ -10,7 +10,7 @@ const navItems = [
   { label: "Sobre", href: "#sobre" },
   { label: "História", href: "#legado" },
   { label: "Coleção", href: "#produtos" },
-  { label: "Experiência 3D", href: "#anel-3d" },
+  { label: "Experiência", href: "#experiencia" },
   { label: "Diferenciais", href: "#diferenciais" },
 ];
 

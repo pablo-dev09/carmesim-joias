@@ -19,6 +19,7 @@ export function Experience() {
   return (
     <section
       ref={ref}
+      id="experiencia"
       className="relative py-24 sm:py-32 lg:py-40 overflow-hidden"
     >
       <div className="absolute inset-0 -z-10 bg-[#1f0a08]" />
@@ -43,8 +44,8 @@ export function Experience() {
           <FadeIn y={50} className="col-span-12 lg:col-span-7 relative">
             <motion.div style={{ y: y1 }} className="relative aspect-[4/5] lg:aspect-[5/6] overflow-hidden">
               <Image
-                src="/images/rings.jpg"
-                alt="Alianças Carmesim em caixa bordô com cartão personalizado"
+                src="/images/products/colar-solitario.jpg"
+                alt="Colar solitário Carmesim em ouro, peça curada para momentos memoráveis"
                 fill
                 sizes="(min-width: 1024px) 58vw, 100vw"
                 className="object-cover"
@@ -80,8 +81,8 @@ export function Experience() {
             <FadeIn delay={0.2} className="relative">
               <motion.div style={{ y: y2 }} className="relative aspect-[4/3] overflow-hidden">
                 <Image
-                  src="/images/logo.jpg"
-                  alt="Selo Carmesim Joias"
+                  src="/images/products/conjunto-dourado.jpg"
+                  alt="Conjunto dourado Carmesim, colar e brinco banhados a ouro"
                   fill
                   sizes="(min-width: 1024px) 42vw, 100vw"
                   className="object-cover"

@@ -16,42 +16,47 @@ type Product = {
 
 const products: Product[] = [
   {
-    title: "Alianças Clássicas",
-    category: "Coleção Noivas",
-    image: "/images/rings.jpg",
+    title: "Conjunto Dourado",
+    category: "Coleção Contemporânea",
+    image: "/images/products/conjunto-dourado.jpg",
     description:
-      "Alianças em ouro com acabamento polido e pedras cravejadas, apresentadas em caixa bordô com cartão personalizado.",
+      "Conjunto com brinco e pingente em design fluido, banhado a ouro, para quem ama peças marcantes.",
     span: "wide",
   },
   {
-    title: "Anel Solitário",
-    category: "Joia icônica",
-    image: "/images/rings.jpg",
-    description: "Pedra central com lapidação brilhante, montado em ouro polido.",
+    title: "Colar Solitário",
+    category: "Edição Clássica",
+    image: "/images/products/colar-solitario.jpg",
+    description:
+      "Colar veneziano delicado com pingente de pedra lapidada — minimalismo sofisticado.",
   },
   {
-    title: "Anel Meia-lua",
-    category: "Detalhe contemporâneo",
-    image: "/images/rings.jpg",
-    description: "Linha orgânica cravejada com zircônias delicadas.",
+    title: "Colar Coração",
+    category: "Edição Afetiva",
+    image: "/images/products/colar-coracao.jpg",
+    description:
+      "Colar com pingente de coração cravejado, perfeito para presentear com significado.",
   },
   {
-    title: "Conjunto Festa",
-    category: "Edições exclusivas",
-    image: "/images/rings.jpg",
-    description: "Brincos e anel em composição para momentos memoráveis.",
+    title: "Conjunto Coração",
+    category: "Para Noivas",
+    image: "/images/products/conjunto-coracao.jpg",
+    description:
+      "Par de brincos e colar com pingente em coração — conjunto harmonioso e atemporal.",
   },
   {
-    title: "Caixa Presente",
-    category: "Experiência Carmesim",
-    image: "/images/logo.jpg",
-    description: "Embalagem bordô com fita champagne, laço dourado e selo.",
+    title: "Colar com Pingente",
+    category: "Linha Premium",
+    image: "/images/products/colar-pedra.jpg",
+    description:
+      "Corrente fina com pingente de pedra central em tom champagne, banhado a ouro.",
   },
   {
-    title: "Linha Dourada",
-    category: "Edição especial",
-    image: "/images/rings.jpg",
-    description: "Peças em tom dourado quente com reflexos cinematográficos.",
+    title: "Brinco Gota",
+    category: "Edição Festa",
+    image: "/images/products/brinco-gota.jpg",
+    description:
+      "Brinco pendente em formato de gota com pedra central, banhado a ouro com cravação delicada.",
     span: "tall",
   },
 ];
